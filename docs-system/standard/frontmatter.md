@@ -1,68 +1,84 @@
-# Шапка документа
+# Document header
 
-Каждый файл системы начинается с YAML-шапки. Нейросеть читает шапку и TL;DR, а остальное только если нужно.
+Every file of the system starts with a YAML header. The AI assistant reads the header and TL;DR, and the rest only if needed.
 
 ```yaml
 ---
-id: arch-overview            # постоянный, уникальный, не меняется при переименовании
-title: Обзор архитектуры
-type: architecture           # см. список типов в standard.md
-summary: Из каких частей состоит система и как они связаны.   # до 200 символов
-status: active               # жизненный цикл
-quality: adequate            # качество
+id: arch-overview            # permanent, unique, does not change on rename
+title: Architecture overview
+type: architecture           # see the list of types in standard.md
+summary: What parts the system consists of and how they are connected.   # up to 200 characters
+status: active               # lifecycle
+quality: adequate            # quality
 tags: [architecture, core]
-links: [vision, adr-0003-storage]   # id связанных файлов
+links: [vision, adr-0003-storage]   # ids of related files
 updated: 2026-10-27
-review_by: 2027-01-27        # необязательно
+review_by: 2027-01-27        # optional
+covers: [src/storage/]       # optional: code paths this document describes
 ---
 ```
 
-`id`: строчная латиница, цифры и дефис, уникален в проекте. Префикс по типу желателен (`adr-0003-storage`, `plan-launch`, `ref-cli`), но не обязателен. Значения с двоеточием (например `title: "ADR-0001: …"`) берутся в кавычки.
+`id`: lowercase Latin letters, digits and hyphen, unique in the project. A type prefix is desirable (`adr-0003-storage`, `plan-launch`, `ref-cli`) but not required. Any header value containing `: ` (a `title`, a `summary`) is quoted, for example `title: "ADR-0001: …"`.
 
-Обязательные поля: `id`, `title`, `type`, `summary`, `status`, `quality`, `tags`, `updated`. Остальные по необходимости. Для `adr` добавляется `supersedes` / `superseded_by`.
+Required fields: `id`, `title`, `type`, `summary`, `status`, `quality`, `tags`, `updated`. Optional: `links`, `review_by`, `covers` (code paths the document describes; used by the staleness rule in `standard.md` §5). For `adr`, `supersedes` / `superseded_by` are added. For plans (`type: note`) `approved_stages` is added (see `templates.md`, `note`).
 
-## status (жизненный цикл)
+A file that already has front matter from a site generator or another tool keeps its foreign keys; the system fields are added next to them. When a foreign `title` differs from the level-1 heading, keep both: the H1 = `title` rule applies to files the system creates. When a foreign key has the name of a system field but another meaning or an invalid value (`status: accepted`, `type: post`, `date`), keep the foreign key untouched, do not write the system field, and record the mapping in the plan and in the rules file; the index shows the foreign value in the matching column.
 
-| Значение | Смысл |
+**Initial status of an existing file that gets a header:** `active` if the audit found it accurate and current, `stale` if it is probably outdated, otherwise `draft`; a document replaced by another is `superseded` or `archived`. New files created by `init` are `draft`. **`updated` of an existing file:** the date of its last change in git (`git log -1`), or the file's modification date outside git.
+
+## status (lifecycle)
+
+| Value | Meaning |
 |---|---|
-| `draft` | Черновик, содержание не подтверждено |
-| `active` | Актуален, в работе или в использовании |
-| `done` | Выполнен (план, идея реализована). Хранится как история |
-| `stable` | Утверждён, меняется редко |
-| `stale` | Возможно устарел, нужна проверка |
-| `superseded` | Заменён другим документом (указать в `superseded_by`) |
-| `archived` | В папке архива (по умолчанию `docs/archive/`), только история |
+| `draft` | Draft, content not confirmed |
+| `active` | Current, in work or in use |
+| `done` | Completed (plan, implemented idea). Kept as history |
+| `stable` | Approved, changes rarely |
+| `stale` | Possibly outdated, needs review |
+| `superseded` | Replaced by another document (set `superseded_by`) |
+| `archived` | In the archive folder (default `docs/archive/`), history only |
 
-Допустимые переходы: `draft → active → stable → stale → active|superseded|archived`. Планы и идеи заканчивают в `done`. Прыжки в `archived` из любого статуса разрешены.
+Allowed transitions:
 
-## quality (качество)
-
-| Значение | Смысл |
+| From | To |
 |---|---|
-| `unrated` | Не оценивался |
-| `strong` | Полный, точный, по шаблону, можно использовать как образец |
-| `adequate` | Годится к использованию, есть мелкие пробелы |
-| `weak` | Есть, но неполный, неточный или нарушает шаблон: в очередь на доработку |
-| `rewrite` | Проще переписать, чем чинить |
+| `draft` | `active` |
+| `active` | `stable`, `stale`, `done`, `superseded` |
+| `stable` | `stale`, `superseded` |
+| `stale` | `active`, `superseded`, `archived` |
+| `done` | `archived` |
+| any status | `archived` |
 
-Критерии оценки в `quality-rubric.md`. Оценку ставит аудит или автор, фиксируя в `_audit/` причину для `weak` и `rewrite`.
+Plans and ideas normally end in `done`. A replaced ADR goes `active` or `stable` → `superseded`.
+
+## quality (quality)
+
+| Value | Meaning |
+|---|---|
+| `unrated` | Not rated |
+| `strong` | Complete, accurate, follows the template, usable as a model |
+| `adequate` | Fit for use, minor gaps |
+| `weak` | Exists but incomplete, inaccurate or breaks the template: queue for rework |
+| `rewrite` | Easier to rewrite than to fix |
+
+Rating criteria are in `quality-rubric.md`. The rating is set by the audit or the author, who records the reason for `weak` and `rewrite` in the audit folder. The rating is a snapshot: see `standard.md` §5 for what happens after later edits.
 
 ## tags
 
-- Строчные, латиница, через дефис, 1–5 штук на файл.
-- Словарь тегов держится в файле правил (раздел «Теги»): новый тег сначала добавляется туда.
-- Обязательно хотя бы один тег области (например `core`, `api`, `ops`) и тип работы по желанию (`idea`, `risk`, `todo`).
+- Lowercase, Latin, hyphenated, 1–5 per file.
+- The tag vocabulary is kept in the rules file («Tags» section): a new tag is added there first.
+- At least one area tag is required (for example `core`, `api`, `ops`); a work-type tag is optional (`idea`, `risk`, `todo`).
 
-## Ссылки
+## Links
 
-- В тексте: `[[id]]` или `[[id|подпись]]`. Obsidian показывает граф и обратные ссылки.
-- В шапке `links`: основные связи, чтобы нейросеть шла по ним, не читая тело.
-- Битая ссылка (id не найден) это нарушение, аудит её фиксирует.
+- In text: `[[id]]` or `[[id|label]]`; they are resolved by the AI assistant (id → file via the index and headers). Obsidian and GitHub do not resolve them unless the file name equals the id; the index therefore also carries ordinary relative links.
+- In the `links` header field: the main relations, so the AI assistant can follow them without reading the body.
+- A broken link (id not found) is a violation; the audit records it.
 
-## TL;DR после шапки
+## TL;DR after the header
 
 ```
-# Заголовок
+# Heading
 
-> TL;DR: одна-три строки, что это и когда открывать.
+> TL;DR: one to three lines, what this is and when to open it.
 ```

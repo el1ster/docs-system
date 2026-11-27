@@ -1,0 +1,2 @@
+call with supplier about delivery times, they need 3 weeks
+maybe use redis for caching?

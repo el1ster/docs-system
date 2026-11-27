@@ -1,176 +1,192 @@
-# Шаблоны документов
+# Document templates
 
-Шапку заполняй по `frontmatter.md`. Ниже только тело. Новый файл получает `status: draft`, `quality: unrated`.
+Fill the header per `frontmatter.md`. Below is only the body. A new file gets `status: draft`, `quality: unrated`.
 
-`[[id]]` и `[[adr-…]]` в шаблонах это места для ссылок. В готовом файле подставь реальные id или убери скобки в заголовке («Где используется»); буквального `[[id]]` в тексте оставаться не должно.
+`[[id]]` and `[[adr-…]]` in templates are placeholders for links. In the finished file substitute real ids or remove the brackets in the heading («Used in»); a literal `[[id]]` must not remain in the text.
 
-Шаблоны даны по-русски. Для проекта на другом языке переведи заголовки разделов, порядок и смысл сохрани (правила в `standard.md` §6).
+Templates are given in English. For a project in another language, translate the section headings; keep order and meaning (rules in `standard.md` §6).
 
 ## vision
 ```
-# Видение
+# Vision
 > TL;DR: …
-## Зачем проект
-## Для кого
-## Что считается успехом
-## Что делает его особенным
+## Why the project exists
+## For whom
+## What counts as success
+## What makes it special
 ```
 
 ## scope
 ```
-# Границы
+# Scope
 > TL;DR: …
-## Цели
-## Не-цели
-## Анти-цели (что провал, даже если технически работает)
+## Goals
+## Non-goals
+## Anti-goals (what counts as failure even if it technically works)
 ```
 
 ## glossary
 ```
-# Глоссарий
+# Glossary
 > TL;DR: …
-| Термин | Значение | Где используется ([[id]]) |
+| Term | Meaning | Used in ([[id]]) |
 ```
 
 ## architecture
 ```
-# Архитектура
+# Architecture
 > TL;DR: …
-## Части и их роли
-## Связи и потоки данных
-## Границы и ограничения
-## Связанные решения ([[adr-…]])
+## Parts and their roles
+## Connections and data flows
+## Boundaries and constraints
+## Related decisions ([[adr-…]])
 ```
 
 ## adr
 ```
-# ADR-NNNN: решение одной строкой
+# ADR-NNNN: decision in one line
 > TL;DR: …
-## Статус  (proposed | accepted | superseded)
-## Контекст
-## Решение
-## Последствия
-## Отброшенные альтернативы и почему
+## Status  (proposed | accepted | superseded)
+## Context
+## Decision
+## Consequences
+## Rejected alternatives and why
 ```
-Статус в теле это судьба решения. `status` в шапке это жизненный цикл документа. Они независимы: новый ADR может быть `status: draft` и «proposed» в теле.
+The status in the body is the fate of the decision. `status` in the header is the document lifecycle. They are independent: a new ADR may be `status: draft` and «proposed» in the body.
 
 ## roadmap
 ```
-# Дорожная карта
+# Roadmap
 > TL;DR: …
-| Этап | Цель | Статус | План ([[id]]) |
+| Stage | Goal | Status | Plan ([[id]]) |
 ```
 
 ## plan
 ```
-# План: название
+# Plan: name
 > TL;DR: …
-## Цель и критерий готовности
-## Шаги (чекбоксы)
-## Риски
-## Связано ([[id]])
+## Goal and done criterion
+## Steps (checkboxes)
+## Risks
+## Related ([[id]])
 ```
 
 ## idea
 ```
-# Идея: название
+# Idea: name
 > TL;DR: …
-## Суть
-## Зачем
-## Открытые вопросы
-## Что решит судьбу идеи
+## Essence
+## Why
+## Open questions
+## What will decide the idea's fate
 ```
+A list of small ideas may live in one `idea` file (one section per idea); do not split it into stub files.
 
 ## reference
 ```
-# Справка: название
+# Reference: name
 > TL;DR: …
-(только факты: таблицы, сигнатуры, значения. Без объяснений и инструкций)
+(facts only: tables, signatures, values. No explanations or instructions)
 ```
 
 ## howto
 ```
-# Как: сделать X
+# How to: do X
 > TL;DR: …
-## Когда применять
-## Шаги (пронумерованные)
-## Как проверить результат
-## Если не получилось
+## When to use
+## Steps (numbered)
+## How to verify the result
+## If it did not work
 ```
 
 ## tutorial
 ```
-# Обучение: тема
+# Tutorial: topic
 > TL;DR: …
-## Что получится в конце
-## Шаги с проверкой после каждого
+## What you will have at the end
+## Steps with a check after each
 ```
 
 ## runbook
 ```
-# Runbook: сбой X
+# Runbook: failure X
 > TL;DR: …
-## Симптомы
-## Диагностика (по порядку)
-## Исправление
-## Эскалация (кому и когда)
+## Symptoms
+## Diagnosis (in order)
+## Fix
+## Escalation (to whom and when)
 ```
 
 ## changelog
 ```
-# Журнал изменений
+# Changelog
 > TL;DR: …
 ## [Unreleased]
 ### Added
 ```
-Формат Keep a Changelog: разделы `Added`, `Changed`, `Fixed`, `Removed`, `Security` под версиями или `Unreleased`. Пустые подразделы не создавай, добавляй по мере записей.
+Keep a Changelog format: sections `Added`, `Changed`, `Fixed`, `Removed`, `Security` under versions or `Unreleased`. Do not create empty subsections, add them as entries appear. A version known only from a manifest may get a bare `## [x.y.z]` section with a `TODO`.
+
+## note (audit report, plan, verify result, maintain report)
+```
+# <Audit report | Plan | Verify result | Maintain report>: date
+> TL;DR: …
+## Summary
+## Findings or actions (table)
+## Risks and open questions
+## Next step
+```
+Header: `type: note`, `status: draft`; a plan also has `approved_stages: []` (stage numbers 1–3 that the user approved). Audit and maintain reports hold the per-file table; a plan holds the action table from the `plan` skill (`restructure` adds a "done" column or an execution log); a verify result holds both queries, the opened-files lists and the decision.
 
 ## contributing
 ```
-# Как работать над проектом
+# How to work on the project
 > TL;DR: …
-## Окружение
-## Правила кода и коммитов
-## Процесс изменений
-## Правила документации → [[rules]]
+## Environment
+## Code and commit rules
+## Change process
+## Documentation rules → [[rules]]
 ```
 
 ## index (docs/_index.md)
 ```
-# Индекс документации
-> TL;DR: карта документов. Начни отсюда, открывай файл целиком только по необходимости.
-## <Раздел>
-| id | Название | type | status | quality | Суть |
+# Documentation index
+> TL;DR: map of documents. Start here, open a file in full only when necessary.
+## <Section>
+| id | Title | type | status | quality | Summary |
 ```
-Строки собираются из шапок. Порядок по разделам папок. Правила:
-- В колонке `id` пиши `[[id]]`, чтобы индекс давал входящие ссылки.
-- Разделы: по папкам, плюс «Корень» (CHANGELOG, CONTRIBUTING) и «Служебные» (правила, отчёты аудита). Индекс не перечисляет сам себя.
-- README без шапки стоит в «Корне» обычной строкой `| — | [README](../README.md) | — | — | — | суть |`, без `[[id]]` и без type/status/quality.
-- Новые строки добавляются в конец своего раздела, порядок существующих не меняется.
-- Пустой раздел папки не пиши, раздел появляется с первым файлом.
+Rows are assembled from headers. Section order: «Root» first, then the folder sections in the order of the layout in `standard.md` §3, «Service» last. Rules:
+- In the `id` column write `[[id]]`, so the index provides incoming links. The `Title` column is a relative link to the file, so the index is clickable on GitHub.
+- A file directly in the docs root (not in a folder) goes into the section of its layer (Guides, Reference, …). Non-Markdown documents appear as plain rows (`| — | [name](path) | — | — | — | summary |`) in the section of the folder they live in.
+- Sections: by folder, plus «Root» (CHANGELOG, CONTRIBUTING) and «Service» (rules, audit reports). The index does not list itself.
+- A README without a header sits in «Root» as a plain row `| — | [README](../README.md) | — | — | — | summary |`, without `[[id]]` and without type/status/quality.
+- New rows are added at the end of their section; the order of existing rows does not change.
+- Do not write an empty folder section; a section appears with its first file.
+- Size: if the index would exceed ~300 lines, the root index becomes a map of folder indexes (`<folder>/_index.md`, same table format, `type: index`) and the rows move into them.
 
 ## rules (docs/_rules.md)
 ```
-# Правила системы документации
+# Documentation system rules
 > TL;DR: …
-## Язык (Language)
-## Раскладка (Layout)
-| Роль | Путь |
-| Файл правил | … |
-| Индекс | … |
-| Папка аудита | … |
-| Папка архива | … |
-(далее строки «слой стандарта → папка проекта» для остальных слоёв из standard.md §2–3)
-## Теги (Tags)
-## Сроки устаревания (Staleness)
-## Правила для нейросети (AI rules)
-## Обязательные документы проекта (Required docs)
+## Language
+## Profile
+## Layout
+| Role | Path |
+| Rules file | … |
+| Index | … |
+| Audit folder | … |
+| Archive folder | … |
+(then one row "standard layer → project folder" for each other layer that exists in the project, even at standard paths)
+## Tags
+## Staleness
+## AI rules
+## Required docs
 ```
-Заголовки переводятся на язык проекта, английский ключ в скобках остаётся (`standard.md` §6).
-- «Язык»: язык документов проекта.
-- «Раскладка»: четыре опорные роли обязательны, даже если пути стандартные. Остальные слои перечисляются, если отличаются от стандартных.
-- «Теги»: словарь допустимых тегов. Стартовый словарь это теги, реально использованные в созданных файлах. Тег области берётся из слоя (`overview`, `architecture`, `decisions`, …) или из модуля проекта; для служебных файлов `docs`.
-- «Сроки устаревания»: по умолчанию 90 дней при активном изменении кода.
-- «Правила для нейросети»: блок из `agent-pointer.md` с подставленными путями.
-- «Обязательные документы проекта»: список из `standard.md` §2 с реальными путями; для ещё не созданных документов пометка «нет».
-- В TL;DR или первом абзаце: ссылка на плагин `docs-system` и версия стандарта (указана в начале `standard.md`).
+In a project in another language the headings are translated and the English key stays in parentheses (`standard.md` §6); in an English project the heading equals the key.
+- «Language»: the project's document language.
+- «Profile»: `lite` or `full` (`standard.md` §2).
+- «Layout»: the four anchor roles are mandatory, even if the paths are standard. Other layers that exist in the project are listed, one row each.
+- «Tags»: vocabulary of allowed tags. The starting vocabulary is the tags actually used in the created files. The area tag comes from the layer (`overview`, `architecture`, `decisions`, …) or from a project module; for the index, rules file, changelog and other service files `docs`.
+- «Staleness»: default 90 days with active code change.
+- «AI rules»: the block from `agent-pointer.md` with paths substituted.
+- «Required docs»: the documents of the project's profile (`standard.md` §2) with real paths; mark documents not yet created as «none». Documents that belong only to the other profile are not listed.
+- In the TL;DR or first paragraph: a link to the plugin (https://github.com/el1ster/docs-system) and the standard version (stated at the top of `standard.md`).

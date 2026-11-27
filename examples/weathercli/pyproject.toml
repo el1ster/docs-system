@@ -1,0 +1,6 @@
+[project]
+name = "weathercli"
+version = "0.1.0"
+dependencies = ["requests"]
+[project.scripts]
+weathercli = "weathercli.main:main"

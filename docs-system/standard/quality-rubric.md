@@ -1,38 +1,40 @@
-# Оценка качества документа
+# Document quality rating
 
-Оцени каждый документ по шести критериям от 0 до 2. Сумма даёт итог (0–12).
+Rate each document on six criteria from 0 to 2. The sum gives the total (0–12).
 
-| Критерий | 0 | 1 | 2 |
+| Criterion | 0 | 1 | 2 |
 |---|---|---|---|
-| **Шапка и структура** | Шапки нет | Шапка неполная или шаблон нарушен | Шапка и шаблон полностью соблюдены |
-| **Полнота** | Заглушка или пусто | Ключевые части есть, пробелы заметны | Закрывает свою тему целиком |
-| **Точность и актуальность** | Противоречит коду или реальности | Часть устарела или не проверена | Сверена с кодом или фактами, дата свежая |
-| **Ясность** | Непонятно без автора | Понятно с усилием, много воды | Коротко, однозначно, примеры где нужны |
-| **Связность** | Нет ссылок, сирота | Есть ссылки, но неполные или битые | Входящие и исходящие ссылки, все рабочие |
-| **Один тип, один размер** | Смешаны типы или больше 500 строк | Мелкое смешение или 300–500 строк | Чистый тип, до 300 строк |
+| **Header and structure** | No header | Header incomplete or template broken | Header and template fully followed |
+| **Completeness** | Stub or empty | Key parts present, gaps noticeable | Covers its topic fully |
+| **Accuracy and currency** | A statement the reader would act on contradicts the code or reality (wrong command, path, port, endpoint) | Wording outdated, or not checked | Checked against code or facts, date fresh |
+| **Clarity** | Incomprehensible without the author | Understandable with effort, a lot of filler | Short, unambiguous, examples where needed |
+| **Connectedness** | No links, orphan | Has links, but incomplete or broken | Incoming and outgoing links, all working |
+| **One type, one size** | Mixed types or over 500 lines | Minor mixing or 300–500 lines | Clean type, up to 300 lines |
 
-## Перевод суммы в `quality`
+## Converting the sum to `quality`
 
-| Сумма | quality |
+| Sum | quality |
 |---|---|
 | 11–12 | `strong` |
 | 8–10 | `adequate` |
 | 4–7 | `weak` |
 | 0–3 | `rewrite` |
 
-Если «Точность» равна 0, максимум `weak`, независимо от суммы.
+If «Accuracy» is 0, the maximum is `weak`, regardless of the sum.
 
-## Правила оценки
+## Rating rules
 
-- Точность проверяй по коду или фактам, а не по впечатлению. Если проверить нельзя, ставь 1 и пиши об этом в отчёте.
-- Для каждого `weak` и `rewrite` запиши одну строку причины и что именно исправить.
-- Пустой шаблон из `init` не оценивается: `quality: unrated`.
-- README и файлы нейросетей вне системы шапок (`standard.md` §4): отсутствие шапки не штрафуется. По критерию «Шапка и структура» ставь 2, если README ссылается на индекс, иначе 1. Критерий «Связность» для них считай по исходящим ссылкам.
+- Check accuracy against code or facts, not by impression. If it cannot be checked, give 1 and say so in the report.
+- For each `weak` and `rewrite`, write one line with the reason and what exactly to fix.
+- An empty template from `init` is not rated: `quality: unrated`.
+- Non-Markdown documents (`.rst`, `.txt`, `.docx`, `.pdf`) are outside the header system too: give the «Header and structure» criterion 2 (not applicable) and rate the other five criteria normally. A Markdown file that merely lacks a header (including `CHANGELOG.md`) gets 0.
+- Files exempt from link rules (roots, archived files, audit notes; `standard.md` §4) get 2 for «Connectedness».
+- README and AI assistant files are outside the header system (`standard.md` §4): a missing header is not penalized. For the «Header and structure» criterion give 2 if the README links to the index, otherwise 1. Count the «Connectedness» criterion for them by outgoing links.
 
-## Сводка по проекту
+## Project summary
 
-Отчёт аудита содержит:
-- распределение `quality` и `status` (таблица);
-- список `weak`/`rewrite` по убыванию важности (важность: тип `vision`, `architecture`, `adr`, `rules` выше остальных);
-- отсутствующие документы обязательного набора;
-- структурные нарушения: файлы без шапки, битые ссылки, сироты, дубли, смешанные типы, файлы выше 300 строк.
+The audit report contains:
+- distribution of `quality` and `status` (table);
+- list of `weak`/`rewrite` in descending importance (importance: types `vision`, `architecture`, `adr`, `rules` rank above the rest);
+- missing documents of the required set;
+- structural violations: files without a header, broken links, orphans, duplicates, mixed types, files over 300 lines.
