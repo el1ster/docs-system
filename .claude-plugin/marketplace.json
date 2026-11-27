@@ -7,7 +7,7 @@
       "name": "docs-system",
       "source": "./docs-system",
       "description": "Документация проекта как система: создание, аудит, план, перестройка, поддержка, проверка видимости правил нейросетью. / Project documentation as a system: init, audit, plan, restructure, maintain, verify.",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "author": { "name": "el1ster" },
       "homepage": "https://github.com/el1ster/docs-system",
       "license": "MIT",
